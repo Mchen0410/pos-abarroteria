@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="description" content="Punto de venta sencillo para abarroterías. Funciona sin internet y guarda todo en el celular.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Abarrotería">
+  <title>Abarrotería — Punto de venta</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Iconos reutilizables (SVG) ===== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-carrito" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9.5" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/>
+      <path d="M2.5 3h2.2l2.4 12.2h11.6l2.1-8.4H6.2"/>
+    </symbol>
+    <symbol id="i-caja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 3 7.5v9L12 21l9-4.5v-9L12 3Z"/>
+      <path d="M3 7.5 12 12l9-4.5"/><path d="M12 12v9"/>
+    </symbol>
+    <symbol id="i-grafico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>
+    </symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3.2"/>
+      <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.36a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.64 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.64 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.64a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.64a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.36 9c.2.62.78 1.03 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.97Z"/>
+    </symbol>
+    <symbol id="i-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+    </symbol>
+    <symbol id="i-lapiz" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+    </symbol>
+    <symbol id="i-basura" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5"/><path d="M14 11v5"/>
+    </symbol>
+    <symbol id="i-efectivo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>
+    </symbol>
+    <symbol id="i-tarjeta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>
+    </symbol>
+    <symbol id="i-yappy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 5h4"/><path d="M12 16v-4"/><path d="m9.5 14 2.5-2 2.5 2"/>
+    </symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-titulo">
+        <h1 id="store-name">Mi Abarrotería</h1>
+        <p class="fecha" id="fecha-hoy"></p>
+      </div>
+      <div class="topbar-logo" aria-hidden="true">A</div>
+    </header>
+
+    <!-- Recordatorio de respaldo -->
+    <div class="banner" id="backup-banner" hidden>
+      <p>Han pasado más de 7 días desde tu último respaldo. Guarda una copia para no perder tus datos.</p>
+      <button type="button" class="btn btn-sm btn-primario" id="btn-banner-respaldo">Respaldar</button>
+      <button type="button" class="btn btn-sm btn-ghost" id="btn-banner-cerrar" aria-label="Ocultar aviso">✕</button>
+    </div>
+
+    <main>
+      <!-- =====================================================
+           PANTALLA: VENTA
+           ===================================================== -->
+      <section class="view activa" id="view-venta">
+        <div class="buscador">
+          <svg class="lupa" aria-hidden="true"><use href="#i-lupa"/></svg>
+          <input type="search" id="buscar-venta" placeholder="Buscar producto…" autocomplete="off" inputmode="search">
+        </div>
+
+        <div class="chips" id="chips-categorias" role="tablist" aria-label="Filtrar por categoría"></div>
+
+        <div class="seccion-cabecera">
+          <h2>Productos</h2>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-espera"><span>En espera (<span id="espera-count">0</span>)</span></button>
+        </div>
+
+        <div class="grid-productos" id="grid-productos"></div>
+        <p class="vacio" id="venta-vacio" hidden></p>
+      </section>
+
+      <!-- =====================================================
+           PANTALLA: PRODUCTOS
+           ===================================================== -->
+      <section class="view" id="view-productos">
+        <div class="fila" style="align-items:stretch">
+          <div class="buscador" style="margin-bottom:10px">
+            <svg class="lupa" aria-hidden="true"><use href="#i-lupa"/></svg>
+            <input type="search" id="buscar-productos" placeholder="Buscar producto…" autocomplete="off" inputmode="search">
+          </div>
+          <button type="button" class="btn btn-primario" id="btn-nuevo-producto" style="margin-bottom:10px;flex:0 0 auto">+ Nuevo</button>
+        </div>
+
+        <div class="fila wrap" style="margin-bottom:12px">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-categorias">Categorías</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-exportar-csv">Exportar CSV</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-importar-csv">Importar CSV</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-borrar-ejemplos" hidden>Borrar ejemplos</button>
+        </div>
+
+        <div class="lista" id="lista-productos"></div>
+        <p class="vacio" id="productos-vacio" hidden></p>
+
+        <p class="muted small" style="margin-top:14px">
+          Consejo: usa fotos claras de cada producto. La app las reduce automáticamente para que no ocupen espacio.
+        </p>
+      </section>
+
+      <!-- =====================================================
+           PANTALLA: REPORTES
+           ===================================================== -->
+      <section class="view" id="view-reportes">
+        <div class="segmentado" id="periodo">
+          <button type="button" data-periodo="hoy" class="activo">Hoy</button>
+          <button type="button" data-periodo="semana">Semana</button>
+          <button type="button" data-periodo="mes">Mes</button>
+        </div>
+
+        <button type="button" class="btn btn-ghost btn-ancho" id="btn-ventas-dia" style="margin-bottom:12px">Ventas del día</button>
+
+        <div class="stats">
+          <div class="stat destacado">
+            <span>Total vendido</span>
+            <strong id="rep-total">B/. 0.00</strong>
+          </div>
+          <div class="stat">
+            <span>Número de ventas</span>
+            <strong id="rep-ventas">0</strong>
+          </div>
+          <div class="stat">
+            <span>Ticket promedio</span>
+            <strong id="rep-ticket">B/. 0.00</strong>
+          </div>
+          <div class="stat">
+            <span>Ganancia estimada</span>
+            <strong id="rep-ganancia">—</strong>
+          </div>
+        </div>
+        <p class="muted small" id="rep-ganancia-nota">Solo se suman los productos que tienen costo registrado.</p>
+
+        <div class="seccion-cabecera"><h2>Productos más vendidos</h2></div>
+        <div class="tarjeta">
+          <div class="lista-reporte" id="rep-top"></div>
+          <p class="vacio small" id="rep-top-vacio" hidden>No hay ventas en este período.</p>
+        </div>
+
+        <div class="seccion-cabecera"><h2>ITBMS cobrado</h2></div>
+        <div class="tarjeta">
+          <div class="lista-reporte" id="rep-itbms"></div>
+          <p class="vacio small" id="rep-itbms-vacio" hidden>No se cobró ITBMS en este período.</p>
+          <p class="muted small" id="rep-itbms-nota" hidden>El cobro de ITBMS está desactivado en Ajustes.</p>
+        </div>
+
+        <div class="seccion-cabecera"><h2>Cierre de caja (hoy)</h2></div>
+        <div class="tarjeta">
+          <div class="campo">
+            <label for="cierre-inicial">Efectivo inicial en la caja</label>
+            <input type="number" id="cierre-inicial" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+          </div>
+          <div class="kv"><span>Ventas en efectivo (hoy)</span><strong id="cierre-efectivo">B/. 0.00</strong></div>
+          <div class="kv"><span>Efectivo esperado</span><strong id="cierre-esperado">B/. 0.00</strong></div>
+          <div class="campo" style="margin-top:6px">
+            <label for="cierre-contado">Efectivo contado</label>
+            <input type="number" id="cierre-contado" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+          </div>
+          <div class="kv principal"><span>Diferencia</span><strong id="cierre-diferencia">—</strong></div>
+          <p class="muted small" style="margin-top:6px">Es solo un cálculo del día de hoy; no modifica tus ventas.</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           PANTALLA: AJUSTES
+           ===================================================== -->
+      <section class="view" id="view-ajustes">
+        <div class="ajuste-bloque">
+          <h2>Tienda</h2>
+          <div class="tarjeta">
+            <div class="campo" style="margin:0">
+              <label for="ajuste-nombre">Nombre de la tienda</label>
+              <input type="text" id="ajuste-nombre" maxlength="40" placeholder="Mi Abarrotería">
+            </div>
+            <button type="button" class="btn btn-primario" id="btn-guardar-nombre">Guardar nombre</button>
+          </div>
+        </div>
+
+        <div class="ajuste-bloque">
+          <h2>Impuestos</h2>
+          <div class="tarjeta">
+            <label class="switch-row" for="ajuste-itbms">
+              <span class="texto">
+                <strong>Cobrar ITBMS</strong>
+                <small>Si lo apagas, el recibo no calcula impuestos.</small>
+              </span>
+              <span class="switch">
+                <input type="checkbox" id="ajuste-itbms">
+                <span class="pista"></span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="ajuste-bloque">
+          <h2>Respaldo de datos</h2>
+          <div class="tarjeta">
+            <p class="muted small" id="respaldo-info">Cargando…</p>
+            <button type="button" class="btn btn-primario" id="btn-exportar-respaldo">Exportar respaldo (JSON)</button>
+            <button type="button" class="btn btn-ghost" id="btn-compartir-respaldo">Compartir respaldo</button>
+            <button type="button" class="btn btn-ghost" id="btn-importar-respaldo">Importar respaldo</button>
+            <p class="muted small">El respaldo incluye productos, fotos, ventas y ajustes. Guárdalo en Google Drive o envíalo por WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="ajuste-bloque">
+          <h2>Instalar en el celular</h2>
+          <div class="tarjeta">
+            <p class="muted small">Desde Chrome puedes agregar la app a la pantalla de inicio y usarla como cualquier otra aplicación.</p>
+            <button type="button" class="btn btn-ghost" id="btn-instalar" hidden>Instalar app</button>
+          </div>
+        </div>
+
+        <p class="muted small centrado" style="margin-top:18px">
+          Abarrotería POS · Versión 1.1<br>
+          Funciona sin internet. Tus datos se guardan solo en este celular.
+        </p>
+      </section>
+    </main>
+
+    <!-- Barra flotante del carrito -->
+    <div class="cart-bar" id="cart-bar" hidden>
+      <button type="button" id="btn-abrir-carrito">
+        <span class="cart-badge" id="cart-count">0</span>
+        <span>Ver venta</span>
+        <span class="cart-total" id="cart-total">B/. 0.00</span>
+      </button>
+    </div>
+
+    <!-- Navegación inferior -->
+    <nav class="nav">
+      <button type="button" data-vista="venta" class="activo">
+        <svg aria-hidden="true"><use href="#i-carrito"/></svg><span>Venta</span>
+      </button>
+      <button type="button" data-vista="productos">
+        <svg aria-hidden="true"><use href="#i-caja"/></svg><span>Productos</span>
+      </button>
+      <button type="button" data-vista="reportes">
+        <svg aria-hidden="true"><use href="#i-grafico"/></svg><span>Reportes</span>
+      </button>
+      <button type="button" data-vista="ajustes">
+        <svg aria-hidden="true"><use href="#i-ajustes"/></svg><span>Ajustes</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       MODAL: CARRITO / VENTA ACTUAL
+       ========================================================= -->
+  <div class="modal" id="modal-carrito" aria-hidden="true">
+    <div class="modal-fondo" data-close></div>
+    <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="titulo-carrito">
+      <header class="hoja-cabecera">
+        <h2 id="titulo-carrito">Venta actual</h2>
+        <button type="button" class="cerrar" data-close aria-label="Cerrar">✕</button>
+      </header>
+      <div class="hoja-cuerpo">
+        <div id="carrito-lineas"></div>
+
+        <div class="fila" style="margin-top:12px">
+          <button type="button" class="btn btn-ghost btn-sm crecer" id="btn-descuento-global">Descuento al total</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-vaciar-carrito">Vaciar</button>
+        </div>
+
+        <div class="resumen">
+          <div class="kv"><span>Subtotal</span><span id="carrito-subtotal">B/. 0.00</span></div>
+          <div class="kv" id="fila-descuento"><span>Descuentos</span><span class="descuento" id="carrito-descuento">B/. 0.00</span></div>
+          <div class="kv" id="fila-itbms" style="display:block">
+            <div class="resumen-itbms" id="carrito-itbms"></div>
+          </div>
+          <div class="kv total"><span>Total</span><span id="carrito-total">B/. 0.00</span></div>
+        </div>
+      </div>
+      <footer class="hoja-pie">
+        <button type="button" class="btn btn-ghost" id="btn-poner-espera">Poner en espera</button>
+        <button type="button" class="btn btn-primario btn-ancho" id="btn-cobrar">Cobrar B/. 0.00</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: PESO (productos por libra o kg)
+       ========================================================= -->
+  <div class="modal" id="modal-peso" aria-hidden="true">
+    <div class="modal-fondo" data-close></div>
+    <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="peso-titulo">
+      <header class="hoja-cabecera">
+        <h2 id="peso-titulo">Cantidad</h2>
+        <button type="button" class="cerrar" data-close aria-label="Cerrar">✕</button>
+      </header>
+      <form id="form-peso">
+        <div class="hoja-cuerpo">
+          <p class="muted small" id="peso-detalle" style="margin-bottom:12px"></p>
+          <div class="campo">
+            <label for="peso-input" id="peso-etiqueta">Peso</label>
+            <input type="number" id="peso-input" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required>
+          </div>
+          <div class="fila wrap">
+            <button type="button" class="btn btn-ghost btn-sm" data-peso="0.25">¼</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-peso="0.5">½</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-peso="1">1</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-peso="2">2</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-peso="5">5</button>
+          </div>
+          <div class="kv principal"><span>Subtotal</span><strong id="peso-subtotal">B/. 0.00</strong></div>
+        </div>
+        <footer class="hoja-pie">
+          <button type="submit" class="btn btn-primario btn-ancho" id="btn-peso-agregar">Agregar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: DESCUENTO (por línea o al total)
+       ========================================================= -->
+  <div class="modal" id="modal-descuento" aria-hidden="true">
+    <div class="modal-fondo" data-close></div>
+    <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="desc-titulo">
+      <header class="hoja-cabecera">
+        <h2 id="desc-titulo">Descuento</h2>
+        <button type="button" class="cerrar" data-close aria-label="Cerrar">✕</button>
+      </header>
+      <form id="form-descuento">
+        <div class="hoja-cuerpo">
+          <p class="muted small" id="desc-detalle" style="margin-bottom:12px"></p>
+          <div class="dos-columnas">
+            <div class="campo">
+              <label for="desc-tipo">Tipo</label>
+              <select id="desc-tipo">
+                <option value="monto">Monto (B/.)</option>
+                <option value="porcentaje">Porcentaje (%)</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="desc-valor">Valor</label>
+              <input type="number" id="desc-valor" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+            </div>
+          </div>
+          <div class="kv"><span>Descuento aplicado</span><strong id="desc-preview">B/. 0.00</strong></div>
+        </div>
+        <footer class="hoja-pie">
+          <button type="submit" class="btn btn-primario btn-ancho" id="btn-desc-aplicar">Aplicar descuento</button>
+          <button type="button" class="btn btn-ghost" id="btn-desc-quitar">Quitar descuento</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: COBRO
+       ========================================================= -->
+  <div class="modal" id="modal-pago" aria-hidden="true">
+    <div class="modal-fondo" data-close></div>
+    <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="titulo-pago">
+      <header class="hoja-cabecera">
+        <h2 id="titulo-pago">Cobrar</h2>
+        <button type="button" class="cerrar" data-close aria-label="Cerrar">✕</button>
+      </header>
+      <div class="hoja-cuerpo">
+        <div class="total-pago">
+          <span>Total a cobrar</span>
+          <strong id="pago-total">B/. 0.00</strong>
+        </div>
+
+        <div class="metodos" id="metodos-pago">
+          <button type="button" class="metodo activo" data-metodo="efectivo">
+            <svg aria-hidden="true"><use href="#i-efectivo"/></svg>Efectivo
+          </button>
+          <button type="button" class="metodo" data-metodo="tarjeta">
+            <svg aria-hidden="true"><use href="#i-tarjeta"/></svg>Tarjeta
+          </button>
+          <button type="button" class="metodo" data-metodo="yappy">
+            <svg aria-hidden="true"><use href="#i-yappy"/></svg>Yappy
+          </button>
+        </div>
+
+        <div id="pago-campos-efectivo">
+          <div class="campo">
+            <label for="pago-recibido">Efectivo recibido</label>
+            <input type="number" id="pago-recibido" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-pago-exacto">Monto exacto</button>
+          <div class="cambio-caja" id="pago-cambio-caja">
+            <span>Cambio</span>
+            <strong id="pago-cambio">B/. 0.00</strong>
+          </div>
+          <p class="error-pago" id="error-pago" hidden></p>
+        </div>
+
+        <p class="muted small" style="margin-top:12px" id="pago-nota">
+          El cobro con tarjeta o Yappy se registra solo como etiqueta; el dinero se recibe en tu máquina o cuenta.
+        </p>
+      </div>
+      <footer class="hoja-pie">
+        <button type="button" class="btn btn-primario btn-ancho" id="btn-confirmar-pago">Confirmar cobro</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: VENTAS DEL DÍA
+       ========================================================= -->
+  <div class="modal" id="modal-historial" aria-hidden="true">
+    <div class="modal-fondo" data-close></div>
+    <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="titulo-historial">
+      <header class="hoja-cabecera">
+        <h2 id="titulo-historial">Ventas del día</h2>
+        <button type="button" class="cerrar" data-close aria-label="Cerrar">✕</button>
+      </header>
+      <div class="hoja-cuerpo" style="padding-bottom:20px">
+        <div id="lista-ventas-dia"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: RECIBO
+       ========================================================= -->
+  <div class="modal" id="modal-recibo" aria-hidden="true">
+    <div class="modal-fondo" data-close></div>
+    <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="titulo-recibo">
+      <header class="hoja-cabecera">
+        <h2 id="titulo-recibo">Recibo</h2>
+        <button type="button" class="cerrar" data-close aria-label="Cerrar">✕</button>
+      </header>
+      <div class="hoja-cuerpo">
+        <div id="recibo-contenido"></div>
+      </div>
+      <footer class="hoja-pie">
+        <button type="button" class="btn btn-primario" id="btn-imprimir">Imprimir</button>
+        <button type="button" class="btn btn-ghost" id="btn-compartir">Compartir</button>
+        <button type="button" class="btn btn-peligro" id="btn-anular-venta" hidden>Anular venta</button>
+        <button type="button" class="btn btn-ghost" id="btn-cerrar-recibo">Nueva venta</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: PRODUCTO (crear / editar)
+       ========================================================= -->
+  <div class="modal" id="modal-producto" aria-hidden="true">
+    <div class="modal-fondo" data-close></div>
+    <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="prod-titulo">
+      <header class="hoja-cabecera">
+        <h2 id="prod-titulo">Nuevo producto</h2>
+        <button type="button" class="cerrar" data-close aria-label="Cerrar">✕</button>
+      </header>
+      <form id="form-producto">
+        <div class="hoja-cuerpo">
+          <div class="foto-campo">
+            <div class="foto-preview" id="prod-foto-preview"><span>Sin foto</span></div>
+            <div class="foto-botones">
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-foto-camara">Tomar foto</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-foto-galeria">Elegir foto</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-quitar-foto" hidden>Quitar foto</button>
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="prod-nombre">Nombre</label>
+            <input type="text" id="prod-nombre" maxlength="60" placeholder="Ej.: Arroz Diana 1 lb" required>
+          </div>
+
+          <div class="campo">
+            <label for="prod-categoria">Categoría</label>
+            <select id="prod-categoria" required></select>
+          </div>
+
+          <div class="dos-columnas">
+            <div class="campo">
+              <label for="prod-unidad">Se vende por</label>
+              <select id="prod-unidad">
+                <option value="unidad">Unidad</option>
+                <option value="libra">Libra (lb)</option>
+                <option value="kg">Kilogramo (kg)</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="prod-tasa">Tasa ITBMS</label>
+              <select id="prod-tasa">
+                <option value="0">0 %</option>
+                <option value="7">7 %</option>
+                <option value="10">10 %</option>
+                <option value="15">15 %</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="dos-columnas">
+            <div class="campo">
+              <label for="prod-precio" id="prod-precio-label">Precio de venta</label>
+              <input type="number" id="prod-precio" inputmode="decimal" min="0" step="0.01" placeholder="0.00" required>
+            </div>
+            <div class="campo">
+              <label for="prod-costo">Costo (opcional)</label>
+              <input type="number" id="prod-costo" inputmode="decimal" min="0" step="0.01" placeholder="0.00">
+            </div>
+          </div>
+          <p class="ayuda muted small" style="margin:-6px 0 12px">
+            El precio se guarda sin ITBMS. El costo sirve para estimar la ganancia en Reportes.
+          </p>
+        </div>
+        <footer class="hoja-pie">
+          <button type="submit" class="btn btn-primario btn-ancho" id="btn-guardar-producto">Guardar producto</button>
+          <button type="button" class="btn btn-ghost" id="btn-cancelar-producto">Cancelar</button>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: CATEGORÍAS
+       ========================================================= -->
+  <div class="modal" id="modal-categorias" aria-hidden="true">
+    <div class="modal-fondo" data-close></div>
+    <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="titulo-categorias">
+      <header class="hoja-cabecera">
+        <h2 id="titulo-categorias">Categorías</h2>
+        <button type="button" class="cerrar" data-close aria-label="Cerrar">✕</button>
+      </header>
+      <div class="hoja-cuerpo">
+        <form id="form-categoria">
+          <div class="dos-columnas">
+            <div class="campo">
+              <label for="cat-nombre">Nombre</label>
+              <input type="text" id="cat-nombre" maxlength="40" placeholder="Ej.: Limpieza" required>
+            </div>
+            <div class="campo">
+              <label for="cat-tasa">ITBMS por defecto</label>
+              <select id="cat-tasa">
+                <option value="0">0 %</option>
+                <option value="7">7 %</option>
+                <option value="10">10 %</option>
+                <option value="15">15 %</option>
+              </select>
+            </div>
+          </div>
+          <div class="fila">
+            <button type="submit" class="btn btn-primario crecer" id="btn-cat-guardar">Agregar categoría</button>
+            <button type="button" class="btn btn-ghost" id="btn-cat-cancelar" hidden>Cancelar</button>
+          </div>
+        </form>
+
+        <div class="seccion-cabecera"><h2>Existentes</h2></div>
+        <div class="lista" id="lista-categorias"></div>
+      </div>
+      <footer class="hoja-pie">
+        <p class="muted small">La tasa por defecto solo se usa al crear productos nuevos; cada producto guarda su propia tasa.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL: VENTAS EN ESPERA
+       ========================================================= -->
+  <div class="modal" id="modal-espera" aria-hidden="true">
+    <div class="modal-fondo" data-close></div>
+    <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="titulo-espera">
+      <header class="hoja-cabecera">
+        <h2 id="titulo-espera">Ventas en espera</h2>
+        <button type="button" class="cerrar" data-close aria-label="Cerrar">✕</button>
+      </header>
+      <div class="hoja-cuerpo">
+        <div id="lista-espera"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Archivos ocultos -->
+  <input type="file" id="file-csv" accept=".csv,text/csv" hidden>
+  <input type="file" id="file-respaldo" accept=".json,application/json" hidden>
+  <input type="file" id="file-foto-camara" accept="image/*" capture="environment" hidden>
+  <input type="file" id="file-foto-galeria" accept="image/*" hidden>
+
+  <!-- Zona que se imprime (recibo) -->
+  <div id="print-area"></div>
+
+  <!-- Aviso flotante -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
